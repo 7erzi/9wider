@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOR 9WIDER</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cherry: #c0334a;
+    --cherry-light: #e8697a;
+    --cherry-pale: #fce8ed;
+    --cherry-deep: #8b1a2e;
+    --cream: #fff9f4;
+    --pink: #f5c0ce;
+    --pink-dark: #d4607a;
+    --text: #5a2030;
+    --bow: #e8697a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--cherry-pale);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='14' r='5' fill='%23e8697a'/%3E%3Ccircle cx='16' cy='14' r='5' fill='%23c0334a'/%3E%3Cpath d='M13 9 Q14 4 18 3' stroke='%234a7c3f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"), auto;
+  }
+
+  /* ===== ANIMATED BG PATTERN ===== */
+  .bg-pattern {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .bg-pattern::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='20' cy='30' r='6' fill='%23e8697a' opacity='0.15'/%3E%3Ccircle cx='50' cy='30' r='6' fill='%23c0334a' opacity='0.15'/%3E%3Cpath d='M35 24 Q37 16 42 14' stroke='%234a7c3f' stroke-width='1.5' fill='none' opacity='0.2' stroke-linecap='round'/%3E%3Cellipse cx='60' cy='62' rx='10' ry='6' fill='%23f5c0ce' opacity='0.2' transform='rotate(-20 60 62)'/%3E%3C/svg%3E");
+    background-size: 80px 80px;
+    animation: bgFloat 20s linear infinite;
+  }
+
+  @keyframes bgFloat {
+    0% { transform: translate(0,0) rotate(0deg); }
+    100% { transform: translate(40px, 40px) rotate(5deg); }
+  }
+
+  /* ===== MAIN WRAPPER ===== */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 16px 80px;
+  }
+
+  /* ===== FLOATING PETALS ===== */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    font-size: 18px;
+    animation: petalFall linear infinite;
+    opacity: 0.5;
+  }
+
+  @keyframes petalFall {
+    0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    text-align: center;
+    padding: 48px 0 32px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--cherry);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  .hero-frame {
+    position: relative;
+    display: inline-block;
+    background: var(--cream);
+    border: 3px solid var(--cherry);
+    border-radius: 60% 60% 55% 55% / 50% 50% 60% 60%;
+    padding: 36px 52px 40px;
+    box-shadow: 0 8px 0 var(--cherry), 0 12px 32px rgba(192,51,74,0.15);
+    animation: heroFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes heroFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .hero-gif {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 10px;
+    filter: drop-shadow(0 4px 8px rgba(192,51,74,0.2));
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--cherry);
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  .hero h1 span {
+    display: block;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--cherry-light);
+  }
+
+  .hero-sub {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--cherry-light);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .corner-bow {
+    position: absolute;
+    font-size: 24px;
+    animation: bowSway 3s ease-in-out infinite;
+  }
+
+  @keyframes bowSway {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+  }
+
+  .bow-tl { top: -16px; left: -20px; animation-delay: 0s; }
+  .bow-tr { top: -16px; right: -20px; animation-delay: 0.5s; }
+  .bow-bl { bottom: -8px; left: -12px; animation-delay: 1s; }
+  .bow-br { bottom: -8px; right: -12px; animation-delay: 1.5s; }
+
+  /* ===== CHERRY DIVIDER ===== */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 0;
+    justify-content: center;
+  }
+
+  .divider-line {
+    height: 1.5px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, var(--pink), transparent);
+    border-radius: 2px;
+  }
+
+  .divider-icon { font-size: 18px; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--cream);
+    border: 2px solid var(--pink);
+    border-radius: 20px;
+    padding: 22px 22px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(192,51,74,0.12);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--cherry-light), var(--cherry), var(--cherry-light));
+    border-radius: 20px 20px 0 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:nth-child(1) { animation-delay: 0.1s; }
+  .card:nth-child(2) { animation-delay: 0.2s; }
+  .card:nth-child(3) { animation-delay: 0.3s; }
+  .card:nth-child(4) { animation-delay: 0.4s; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .card-icon {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--cherry);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .card p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--text);
+  }
+
+  /* ===== PROUD CARD ===== */
+  .proud-card {
+    text-align: center;
+    padding: 32px 24px;
+    background: var(--cream);
+    border: 2.5px solid var(--cherry);
+    border-radius: 24px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.7s ease both;
+    box-shadow: 0 4px 0 rgba(192,51,74,0.15);
+  }
+
+  .proud-gif {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin: 0 auto 14px;
+    display: block;
+    animation: gifBounce 2s ease-in-out infinite;
+  }
+
+  @keyframes gifBounce {
+    0%, 100% { transform: scale(1) rotate(-2deg); }
+    50% { transform: scale(1.05) rotate(2deg); }
+  }
+
+  .proud-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--cherry);
+    margin-bottom: 12px;
+  }
+
+  .proud-card h2 em {
+    color: var(--cherry-light);
+    font-style: italic;
+  }
+
+  .proud-card p {
+    font-size: 14.5px;
+    line-height: 2;
+    color: var(--text);
+  }
+
+  /* ===== STEPS ===== */
+  .steps-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .step {
+    background: var(--cream);
+    border: 2px solid var(--pink);
+    border-radius: 16px;
+    padding: 16px 10px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .step:hover { transform: translateY(-6px) rotate(-1deg); }
+
+  .step-num {
+    width: 36px;
+    height: 36px;
+    background: var(--cherry);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin: 0 auto 10px;
+    box-shadow: 0 3px 0 var(--cherry-deep);
+  }
+
+  .step-gif {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    margin: 0 auto 8px;
+    display: block;
+  }
+
+  .step p {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--cherry);
+    line-height: 1.4;
+  }
+
+  /* ===== COUNTER ===== */
+  .counter-card {
+    background: var(--cream);
+    border: 2.5px solid var(--cherry);
+    border-radius: 24px;
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 0 rgba(192,51,74,0.12);
+  }
+
+  .counter-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cherry-light);
+    margin-bottom: 12px;
+  }
+
+  .counter-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .counter-gif {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    animation: spin 6s linear infinite;
+  }
+
+  @keyframes spin {
+    0%, 100% { transform: rotate(-10deg) scale(1); }
+    50% { transform: rotate(10deg) scale(1.1); }
+  }
+
+  #count-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    color: var(--cherry);
+    line-height: 1;
+    transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  #count-num.pop {
+    transform: scale(1.4);
+    color: var(--cherry-light);
+  }
+
+  .counter-sub {
+    font-size: 13px;
+    color: var(--cherry-light);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn:active { transform: scale(0.94); }
+
+  .btn-primary {
+    background: var(--cherry);
+    color: white;
+    box-shadow: 0 4px 0 var(--cherry-deep);
+  }
+
+  .btn-primary:hover {
+    background: var(--cherry-deep);
+    box-shadow: 0 2px 0 var(--cherry-deep);
+    transform: translateY(2px);
+  }
+
+  .btn-ghost {
+    background: var(--cream);
+    color: var(--cherry);
+    border: 2px solid var(--cherry);
+  }
+
+  .btn-ghost:hover { background: var(--cherry-pale); }
+
+  /* ===== REWARD BANNER ===== */
+  .reward-banner {
+    background: var(--cherry);
+    color: white;
+    border-radius: 50px;
+    padding: 14px 22px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    transition: all 0.4s ease;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .reward-banner.unlocked {
+    background: var(--cherry-deep);
+    animation: rewardPop 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes rewardPop {
+    0% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+  }
+
+  /* ===== AFFIRMATIONS ===== */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .pill {
+    background: var(--cream);
+    border: 2px solid var(--pink);
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--cherry);
+    cursor: default;
+    transition: transform 0.2s ease, background 0.2s ease;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .pill:hover {
+    background: var(--cherry-pale);
+    transform: scale(1.08) rotate(-1deg);
+    border-color: var(--cherry);
+  }
+
+  /* ===== QUOTE ===== */
+  .quote-card {
+    background: var(--cherry-pale);
+    border-left: 4px solid var(--cherry);
+    border-radius: 0 16px 16px 0;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 8px;
+  }
+
+  .quote-author {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cherry);
+    letter-spacing: 1px;
+  }
+
+  /* ===== FLIP CARDS ===== */
+  .flip-section {
+    margin-bottom: 16px;
+  }
+
+  .flip-label {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cherry-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .flip-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .flip-card {
+    height: 100px;
+    perspective: 800px;
+    cursor: pointer;
+  }
+
+  .flip-inner {
+    width: 100%; height: 100%;
+    transition: transform 0.5s ease;
+    transform-style: preserve-3d;
+    position: relative;
+  }
+
+  .flip-card:hover .flip-inner,
+  .flip-card.flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-front, .flip-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .flip-front {
+    background: var(--cream);
+    border: 2px solid var(--pink);
+    font-size: 28px;
+  }
+
+  .flip-back {
+    background: var(--cherry);
+    color: white;
+    transform: rotateY(180deg);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* ===== HEART CONFETTI BUTTON ===== */
+  .confetti-section {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .big-btn {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    padding: 16px 40px;
+    background: var(--cherry);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 var(--cherry-deep);
+    transition: all 0.15s ease;
+    animation: pulse 2s ease infinite;
+  }
+
+  .big-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 var(--cherry-deep);
+  }
+
+  .big-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--cherry-deep);
+  }
+
+  /* ===== THANK YOU ===== */
+  .thankyou {
+    background: var(--cream);
+    border: 3px solid var(--cherry);
+    border-radius: 28px;
+    padding: 40px 28px;
+    text-align: center;
+    box-shadow: 0 8px 0 rgba(192,51,74,0.15);
+    animation: fadeUp 0.8s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .thankyou::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--cherry-light), var(--cherry), var(--cherry-light));
+  }
+
+  .ty-gif {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin: 0 auto 16px;
+    display: block;
+  }
+
+  .thankyou h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: var(--cherry);
+    margin-bottom: 10px;
+  }
+
+  .thankyou p {
+    font-size: 15px;
+    line-height: 2;
+    color: var(--text);
+  }
+
+  .thankyou .signature {
+    margin-top: 18px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--cherry-light);
+  }
+
+  /* ===== CONFETTI PARTICLES ===== */
+  .confetti-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 20px;
+    animation: confettiFall 2s ease-out forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateY(400px) rotate(720deg) scale(0); opacity: 0; }
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cherry-pale); }
+  ::-webkit-scrollbar-thumb { background: var(--cherry-light); border-radius: 10px; }
+
+  /* ===== MESSAGE TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--cherry);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    z-index: 999;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    text-align: center;
+    white-space: nowrap;
+    max-width: 90vw;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- FLOATING PETALS -->
+<div id="petals"></div>
+
+<!-- BG PATTERN -->
+<div class="bg-pattern"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">🍒 Hadiya Khassa Liik 🍒</div>
+    <div class="hero-frame">
+      <span class="corner-bow bow-tl">🎀</span>
+      <span class="corner-bow bow-tr">🎀</span>
+      <span class="corner-bow bow-bl">🌸</span>
+      <span class="corner-bow bow-br">🌸</span>
+      <img class="hero-gif"
+        src="gifs/fgsfzsef.gif"
+        alt="cherry gif"
+        onerror="this.style.fontSize='40px'; this.outerHTML='<span style=\'font-size:48px; display:block; margin:0 auto 10px; text-align:center\'>🍒</span>'"
+      >
+      <h1>Mouad<br><span>Darha wlyaa! 🎉</span></h1>
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-icon">🌸</span>
+    <span class="divider-icon">🍒</span>
+    <span class="divider-icon">🌸</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- PROUD CARD -->
+  <div class="proud-card">
+    <img class="proud-gif"
+      src="gifs/heart-cute.gif"
+      alt="celebration"
+      onerror="this.style.display='none'"
+    >
+    <h2>I'm so proud of you, <em>Mouad</em> 🥹</h2>
+    <p>
+      Dert l-khatwa luwla — u hadi hiya koll shi.<br>
+      Exercise wahda tban sghira l nas,<br>
+      walakin 3andi t3ni maweqftish. 💕<br><br>
+      Nta aqwa bzzaf mma katfkr,<br>
+      nta dhki u shuja3 kter mma t3arf.<br>
+      Hada ghir l-bda! 🍒
+    </p>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="steps-row">
+    <div class="step">
+      <div class="step-num">1</div>
+      <img class="step-gif"
+src="gifs/heart.gif"
+        alt="hard day"
+        onerror="this.outerHTML='<span style=\'font-size:32px;display:block;text-align:center\'>😤</span>'"
+      >
+      <p>You faced a hard day 💪</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <img class="step-gif"
+src="gifs/heart.gif"
+        alt="pencil"
+        onerror="this.outerHTML='<span style=\'font-size:32px;display:block;text-align:center\'>✏️</span>'"
+      >
+      <p>You picked up the pen ✏️</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <img class="step-gif"
+src="gifs/heart.gif"
+        alt="solved"
+        onerror="this.outerHTML='<span style=\'font-size:32px;display:block;text-align:center\'>🎉</span>'"
+      >
+      <p>You solved it! 🎉</p>
+    </div>
+  </div>
+ 
+  <!-- COUNTER -->
+  <div class="counter-card">
+    <div class="counter-label">🍒 exercices li frg3hom Mouad</div>
+    <div class="counter-wrap">
+      <img class="counter-gif"
+src="gifs/whitepaw-cute.gif"
+
+      alt="cherry spinning"
+        onerror="this.outerHTML='<span style=\'font-size:40px\'>🍒</span>'"
+      >
+      <span id="count-num">0</span>
+      <img class="counter-gif"
+src="gifs/whitepaw-cute.gif"
+        alt="cherry spinning"
+        onerror="this.outerHTML='<span style=\'font-size:40px\'>🍒</span>'"
+      >
+    </div>
+    <div class="counter-sub" id="counter-sub">Kemmel exercice, trb7 mni bisouu! 🌸</div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="addExercise()">+ Dert w7ida! 🎉</button>
+      <button class="btn btn-ghost" onclick="resetCount()">Reset</button>
+    </div>
+  </div>
+
+  <!-- REWARD BANNER -->
+  <div class="reward-banner" id="reward-banner">
+    🎁 Kemmel exercise wahda → tferg3 romana!
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-icon">🍒</span>
+    <span class="divider-icon">💕</span>
+    <span class="divider-icon">🍒</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- FLIP CARDS -->
+  <div class="flip-section">
+    <div class="flip-label">tap to reveal ✨</div>
+    <div class="flip-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">🧠<span style="font-size:11px;color:var(--cherry);font-weight:700">About you</span></div>
+          <div class="flip-back">You are brilliant even when it doesn't feel like it 💫</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">💪<span style="font-size:11px;color:var(--cherry);font-weight:700">Your strength</span></div>
+          <div class="flip-back">You can do hard things. You already proved it! 🍒</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">🌸<span style="font-size:11px;color:var(--cherry);font-weight:700">Remember</span></div>
+          <div class="flip-back">One step at a time is still moving forward 🌷</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">💕<span style="font-size:11px;color:var(--cherry);font-weight:700">My view</span></div>
+          <div class="flip-back">I believe in you more than you could ever know 🥹</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AFFIRMATIONS -->
+  <div class="pills">
+    <div class="pill" onclick="showToast('🍒 Yes, you really are!')" >🍒 Brilliant</div>
+    <div class="pill" onclick="showToast('🎀 Absolutely resilient!')" >🎀 Resilient</div>
+    <div class="pill" onclick="showToast('🌸 You proved it today!')" >🌸 Strong</div>
+    <div class="pill" onclick="showToast('💕 Always enough!')" >💕 Enough</div>
+    <div class="pill" onclick="showToast('🍒 You inspire me, Mouad!')" >🍒 Inspiring</div>
+    <div class="pill" onclick="showToast('🎀 The best kind of person!')" >🎀 Wonderful</div>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="quote-card">
+    <div class="quote-text">
+      "Sirr n-najah huwwa l-bda. Qssm l-3amal kbir l-haja sghira sghira — u bda bl-ula wahda."
+    </div>
+    <div class="quote-author">— Mark Twain 🌸</div>
+  </div>
+
+  <!-- STUDY TIP CARD -->
+  <div class="card">
+    <div class="card-header">
+      <img class="card-icon"
+        src="gifs/heart.gif"
+        alt="study"
+        onerror="this.outerHTML='<span style=\'font-size:28px\'>📚</span>'"
+      >
+      <div class="card-title">Conseil for My dear Mouad 🍒</div>
+    </div>
+    <p>Mlli katbda t7ess beli 9raya s3iba, jarrab <strong>qanun 2 da9a9</strong> — 7l l-ktab ghir juj da9a9. Haka w sf (3ndak dirha). Ma khassekch diru koll shi f wa9t wahd. Mas2ala wahda, sa7fa wahda, nafas wahd. Shwiya b shwiya, l-qalil kaykhtar. 🌸</p>
+  </div>
+
+  <!-- CONFETTI BUTTON -->
+  <div class="confetti-section">
+    <button class="big-btn" onclick="launchConfetti()">
+      🎉 Celebrate with me! 🍒
+    </button>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-icon">🎀</span>
+    <span class="divider-icon">🌸</span>
+    <span class="divider-icon">🎀</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- THANK YOU -->
+  <div class="thankyou">
+    <img class="ty-gif"
+src="gifs/cute-cat.gif"
+      alt="thank you"
+      onerror="this.outerHTML='<span style=\'font-size:60px;display:block;text-align:center;margin:0 auto 16px\'>🍒</span>'"
+    >
+    <h2>Shukran!! 🍒</h2>
+    <p>
+      Made with so much love for<br>
+      <strong style="color:var(--cherry); font-family:'Playfair Display',serif; font-style:italic; font-size:18px;">Mouad</strong> — l-wa7d li kayhemni aktar 💕<br><br>
+      Kemmel. Kant3tmed fik kter mn ay klam.<br>
+      Nta kadir des merveilles — 7atta f akher l-ayam. 🌸
+    </p>
+    <div class="signature">b koll l-7ob dyali, 🍒<br>mn 3andi, ghir liik nta 🎀</div>
+  </div>
+
+  <div style="text-align:center; padding:24px 0 8px; font-size:22px; letter-spacing:8px; opacity:0.5;">
+    🍒 🌸 🎀 🌸 🍒
+  </div>
+
+</div>
+
+<script>
+  // ---- FLOATING PETALS ----
+  const petalEmojis = ['🌸', '🍒', '🎀', '🌺', '🍓'];
+  const container = document.getElementById('petals');
+
+  function createPetal() {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (12 + Math.random() * 14) + 'px';
+    const dur = 6 + Math.random() * 8;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = Math.random() * 4 + 's';
+    container.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 4) * 1000);
+  }
+
+  setInterval(createPetal, 800);
+  for (let i = 0; i < 6; i++) setTimeout(createPetal, i * 300);
+
+  // ---- COUNTER ----
+  let count = 0;
+  try { count = parseInt(localStorage.getItem('mouad_exercises') || '0'); } catch(e){}
+
+  const messages = [
+    ['🎁 Kemmel exercise wahda → ftah l-hadiya dyaltek!', false],
+    ['🎉 Ftahti l-hadiya ya Mouad!! 3arft ghadi tkun haka! 💕🍒', true],
+    ['🌸 Juj daro! Nta ma3qul!', true],
+    ['🍒 Tlata! Nta kat7arq 🔥', true],
+    ['🎀 Rb3a!! Ana fkhor bik bzzaf bzzaf 🥹', true],
+    ['🏆 Khamsa! Mouad btal 7a9i9i!! 🍒🎀🌸', true],
+  ];
+
+  const subs = [
+    'Kemmel, koll wahda t3ddat! 🌸',
+    'Chuf rashak! 🍒',
+    'Juj! Ma3ndek waqfa! 💪',
+    'Tlata!! Nta ra9i 🎀',
+    'RB3A!! Cidek ma ywaqfch 🌸',
+    'KHAMSA!! 3icha dl ustad 🏆',
+  ];
+
+  function renderCounter() {
+    document.getElementById('count-num').textContent = count;
+    const idx = Math.min(count, messages.length - 1);
+    const banner = document.getElementById('reward-banner');
+    banner.textContent = messages[idx][0];
+    banner.classList.toggle('unlocked', messages[idx][1]);
+    document.getElementById('counter-sub').textContent = subs[Math.min(count, subs.length - 1)];
+  }
+
+  function addExercise() {
+    count++;
+    try { localStorage.setItem('mouad_exercises', count); } catch(e){}
+    const el = document.getElementById('count-num');
+    el.classList.add('pop');
+    setTimeout(() => el.classList.remove('pop'), 300);
+    renderCounter();
+    if (count === 1) {
+      setTimeout(launchConfetti, 200);
+      showToast('🎉 L-HADIYA FTAHHA!! 3arft ghadi tdir-ha ya Mouad! 💕');
+    } else {
+      showToast('🍒 +1! Kemmel, nta katdir haja kbira!');
+    }
+  }
+
+  function resetCount() {
+    count = 0;
+    try { localStorage.setItem('mouad_exercises', 0); } catch(e){}
+    renderCounter();
+  }
+
+  renderCounter();
+
+  // ---- CONFETTI ----
+  function launchConfetti() {
+    const symbols = ['🍒', '🌸', '🎀', '💕', '✨', '🎉', '🌺'];
+    for (let i = 0; i < 28; i++) {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'confetti-particle';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = (10 + Math.random() * 80) + 'vw';
+        el.style.top = '30vh';
+        el.style.fontSize = (14 + Math.random() * 16) + 'px';
+        el.style.animationDelay = (Math.random() * 0.4) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2400);
+      }, i * 60);
+    }
+  }
+
+  // ---- TOAST ----
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+</script>
+</body>
+</html>
